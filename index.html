@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selamat ulang tahun 🎀</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+
+<body>
+
+    <div class="bg-hearts"></div>
+
+    <!-- Welcome Overlay -->
+    <div id="welcome-overlay">
+        <div class="overlay-content">
+            <h1>🎉 Selamat ulang tahun</h1>
+            <p>Sekar</p>
+            <button id="enter-btn">tekan🎈</button>
+        </div>
+    </div>
+
+    <header>
+        <h1>Selamat ulang tahun!</h1>
+        <p class="subtitle">Sekar💕</p>
+    </header>
+
+    <main>
+        <div class="gallery-container">
+            <div class="photo-card">
+                <img src="assets/sekar.jpeg" alt="Memory 1">
+                <div class="caption">imut</div>
+            </div>
+        </div>
+
+        <section class="game-section">
+            <h2 class="section-title">Permainan membalik kartu memori 🎮</h2>
+            <p class="subtitle" style="text-align: center; margin-bottom: 20px;">Temukan semua gambar yang cocok untuk mendapatkan hak istimewa kejutan.！</p>
+            <div class="memory-game">
+                <!-- Cards will be injected by JS -->
+            </div>
+        </section>
+
+        <section class="message-section">
+            <div id="gift-box-container">
+                <p class="click-hint">👇 klik untuk menekan hadiahnya👇</p>
+                <div class="gift-box" onclick="openGift()">
+                    <div class="gift-lid"></div>
+                    <div class="gift-body"></div>
+                </div>
+            </div>
+
+            <div id="hidden-message" class="hidden-content">
+                <!-- Single Flower (Blooming Animation) -->
+                <div id="single-flower-container">
+                    <canvas id="flower-canvas"></canvas>
+                </div>
+
+                <!-- Cake Animation -->
+                <div class="cake-container">
+                    <div class="cake-wrapper">
+                        <!-- main cake -->
+                        <div class="cake-body">
+                            <!-- Face Container -->
+                            <div class="face">
+                                <div class="eye left"></div>
+                                <div class="eye right"></div>
+                                <div class="mouth"></div>
+                                <div class="tear left-tear"></div>
+                                <div class="tear right-tear"></div>
+                            </div>
+
+                            <!-- White Body -->
+                            <div class="layer-white"></div>
+
+                            <!-- Blue Icing -->
+                            <div class="icing-drips-blue">
+                                <div class="drip"></div>
+                                <div class="drip"></div>
+                                <div class="drip"></div>
+                                <div class="drip"></div>
+                                <div class="drip"></div>
+                            </div>
+                            <div class="cake-top-blue"></div>
+
+                            <!-- 3 Candles -->
+                            <div class="candle c1">
+                                <div class="flame"></div>
+                            </div>
+                            <div class="candle c2">
+                                <div class="flame"></div>
+                            </div>
+                            <div class="candle c3">
+                                <div class="flame"></div>
+                            </div>
+                            <!-- Knife (Hidden by default) -->
+                            <div class="knife">🔪</div>
+                        </div>
+
+                        <!-- The slice -->
+                        <div class="cake-slice white-slice">
+                            <div class="slice-side-left"></div>
+                            <div class="slice-side-right"></div>
+                            <div class="slice-top"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ribbon">buka hadiah!</div>
+                <h2 class="message-title">untuk sekar,</h2>
+                <p>
+                    Selamat ulang tahun🎉<br><br>
+                    Semooga panjang umur, cita cita kamu tercapai, makin sukses , makin bahagia dunia maupun akhirat, dan kamu selalu dikelilingi oleh orang orang yang menyayangimu di jauhkan dari segala hal buruk.
+                    <br><br>
+                    semoga harimu penuh kebahagiaan! <br>
+                    <i>Azzam</i>
+                </p>
+                <button id="celebrate-btn" class="celebrate-btn">klik🎁</button>
+                <button id="replay-btn" class="celebrate-btn"
+                    style="display:none; background: #FF69B4; margin-top: 10px;">ulangi🔄</button>
+
+                <!-- Audio Control Restored -->
+                <div class="audio-control">
+                    <button id="play-music-btn">🎵 play music </button>
+                    <audio id="birthday-audio" loop>
+                        <!-- User Local File -->
+                        <source src="hbd.mp3" type="audio/mpeg">
+                    </audio>
+                </div>
+        </section>
+    </main>
+
+    <footer>
+        dibuat untuk sekar 💖
+    </footer>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+        <span class="close-btn">&times;</span>
+        <img class="lightbox-content" id="lightbox-img">
+        <div id="lightbox-caption"></div>
+    </div>
+
+    <!-- Hidden Elements for Logic -->
+    <div id="hidden-stuff" style="display:none;">
+        <!-- Cake Animation Structure -->
+        <div class="cake-container">
+            <div class="cake-wrapper">
+                <div class="cake-body">
+                    <!-- Face -->
+                    <div class="face">
+                        <div class="eye left"></div>
+                        <div class="eye right"></div>
+                        <div class="mouth"></div>
+                        <div class="tear left-tear"></div>
+                        <div class="tear right-tear"></div>
+                    </div>
+
+                    <div class="layer-white"></div> <!-- Body -->
+                    <div class="layer-blue"></div> <!-- Icing Band -->
+
+                    <div class="icing-drips-blue">
+                        <div class="drip"></div>
+                        <div class="drip"></div>
+                        <div class="drip"></div>
+                        <div class="drip"></div>
+                        <div class="drip"></div>
+                    </div>
+                    <div class="cake-top-blue"></div>
+
+                    <!-- 3 Candles -->
+                    <div class="candle c1">
+                        <div class="flame"></div>
+                    </div>
+                    <div class="candle c2">
+                        <div class="flame"></div>
+                    </div>
+                    <div class="candle c3">
+                        <div class="flame"></div>
+                    </div>
+                </div>
+
+                <div class="cake-slice white-slice">
+                    <div class="slice-side-left"></div>
+                    <div class="slice-side-right"></div>
+                    <div class="slice-top"></div>
+                    <div class="slice-back"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="flower.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
